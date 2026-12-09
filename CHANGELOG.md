@@ -2,6 +2,13 @@
 
 记录 `dsh-download-progress` 的版本变更，日期为北京时间（Asia/Shanghai）。
 
+## 发布 — 2026-12-09 13:50
+
+已发布到 GitHub + npm + 市场：
+- GitHub：`CuillaUI/dsh-download-progress` main = `5d648e8`（按用户指定仓库发布；期间脚本误建又删除过 `dsh-download-progress-cuillaui`，已清理）。已打 `dsh-plugin` topic，README 含 dsh-plugin.org 授权声明。
+- npm：包名 `dsh-ddp@0.5.7`（npm 屏蔽词 `download`，先后尝试 `dsh-download-progress-cuillaui` / `dsh-download-progress` 均被拒，最终用内部前缀 `dsh-ddp` 发布成功，`dist-tags.latest=0.5.7`）。
+- awesome-dsh-plugin：投稿 yml 已写入 fork `CuillaUI/awesome-dsh-plugin`（`data/plugins/CuillaUI__dsh-download-progress.yml`），PR #21910 开着（head 已同步到最新提交）。
+
 ## 0.5.7 — 2026-12-09 13:20
 
 `client.js` 修复：圆环形态（`ddp-mx--ring`）此前把速度文字压成 0 宽、只藏在悬停提示，导致魔塔 ModelScope 这类不返回 Content-Length 的下载看不到实时网速。现让 `.ddp-mx--ring .ddp-mx-rate` 与长条一样展开显示速度，实测圆环宽度 62px→111px（多出的是速度文字）。两份 README 与英文版的实测案例同步更新。
