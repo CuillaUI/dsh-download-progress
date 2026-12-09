@@ -1,5 +1,5 @@
 {
-  "name": "dsh-download-progress",
+  "name": "dsh-ddp",
   "version": "0.5.7",
   "comment:version": "0.5.7：圆环形态（ddp-mx--ring）补上实时网速显示——此前速度被 CSS 压成 0 宽只藏在悬停提示，魔塔等无 Content-Length 的下载看不到网速；现圆环与长条一样常驻显示速度",
   "description": "Frosted-glass download progress overlay for DeepSeek Harness (DSH)",
