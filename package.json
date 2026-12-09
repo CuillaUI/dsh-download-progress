@@ -1,8 +1,7 @@
 {
-  "name": "@local/dsh-download-progress",
-  "version": "0.5.5",
-  "comment:version": "0.5.5：全量功能审计——README 补写 aria2c/Start-Process 解包/全路径识别/防误报/搜索工具全名单等实测功能，新增本地修改记录表，开发与测试一节改写为发布形态说明；state/registry.js 的 BUILD_TAG 同步至 0.5.5",
-  "private": true,
+  "name": "dsh-download-progress-cuillaui",
+  "version": "0.5.7",
+  "comment:version": "0.5.7：圆环形态（ddp-mx--ring）补上实时网速显示——此前速度被 CSS 压成 0 宽只藏在悬停提示，魔塔等无 Content-Length 的下载看不到网速；现圆环与长条一样常驻显示速度",
   "description": "Frosted-glass download progress overlay for DeepSeek Harness (DSH)",
   "license": "MIT",
   "author": "Sama05",
@@ -16,6 +15,10 @@
     "deepseek-harness",
     "progress"
   ],
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
   "type": "module",
   "exports": {
     ".": "./index.js",
@@ -55,7 +58,10 @@
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
+    "icon-256.png",
+    "screenshots.json",
     "README.md",
+    "README.en.md",
     "CONTRACT.md"
   ],
   "dsh": {

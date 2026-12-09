@@ -661,16 +661,14 @@ window.__ModuleLoader__.load({
   max-width:0;opacity:0;margin-left:0;
   transition:max-width .3s cubic-bezier(.4,0,.2,1),opacity .2s ease,margin-left .3s cubic-bezier(.4,0,.2,1);
 }
-.ddp-mx--bar .ddp-mx-rate{max-width:80px;opacity:.85;min-width:52px;margin-left:6px;text-align:right}
+.ddp-mx--bar .ddp-mx-rate,
+.ddp-mx--ring .ddp-mx-rate{max-width:80px;opacity:.85;min-width:52px;margin-left:6px;text-align:right} /* 速度文字：长条与圆环都展开。魔塔 resolve 无 Content-Length 时是圆环，此前速度被压成 0 宽只藏在悬停提示里，用户误以为没测速；现在圆环也直接显示实时网速 */
 .ddp-mx-extra{
   flex:0 0 auto;opacity:.6;margin-left:6px;
   transition:margin-left .3s;
 }
-/* Nothing visible after the shape in ring/dots states, so the capsule's right
-   padding must not still reserve room for the collapsed bodies. The ring is a
-   symmetric 13px dot in a 22px capsule: 8px on both sides, with the zero-width
-   siblings contributing no margin of their own. */
-.ddp-mx--ring,
+/* dots 状态下 shape 之后没有可见内容（rate 仍折叠），右侧 padding 不该为它预留空间。
+   ring 状态已直接显示速度文字（见上面的 .ddp-mx--ring .ddp-mx-rate），故不再适用这条压缩规则。 */
 .ddp-mx--dots{padding-right:8px}
 /* Hover-to-read detail. Painted above the chip and pointer-transparent, so it
    never blocks the control next to it. The wording differs per body: a

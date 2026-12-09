@@ -1,7 +1,18 @@
+---
+display_name: 下载进度条
+display_name_en: Download Progress Bar
+description_zh: 在 DeepSeek Harness 里为下载与加载任务显示实时进度、速度和百分比的毛玻璃浮层。
+description_en: A frosted-glass overlay that shows real-time progress, speed and percentage for downloads and loading tasks in DeepSeek Harness.
+author: CuillaUI
+homepage: cuillaui.github.io
+---
+
 # dsh-download-progress
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![AI-assisted](https://img.shields.io/badge/AI--assisted-DeepSeek-6e6ef7.svg)](#ai-开发声明)
+
+[English](README.en.md) · 简体中文
 
 在 DeepSeek Harness（DSH）里跑任务时，agent 一开始下载或加载东西，窗口上方自动浮出一条进度条，带**已下载 / 总大小**、**实时速度**、**百分比**，空闲时每秒刷新、有任务在跑时 0.4 秒刷新一次。
 
@@ -45,6 +56,17 @@ agent 常在后台默默执行 `curl -L -o xxx.zip`、`pnpm add`、网页抓取�
 空闲时也保留这个胶囊（三点常驻），不想要可切回「浮层」。它只显示**当前会话**的下载；同会话多任务时跟最早那条走，右侧 `+2` 表示还排着几个。主题、亮/暗色、`--ddp-*` 与浮层共用一套。
 
 想两个都要就选「两者都显示」。默认仍是**浮层**，升级后界面不变。
+
+### 实测：模型仓库下载（2026-12-09）
+
+用 `curl -L --limit-rate 1M -o ...` 从两个模型仓库下载同一权重文件 `Qwen/Qwen2.5-0.5B-Instruct/model.safetensors`（988,097,824 字节），在「对话框简易条」模式下观察，两种形态都按预期出现：
+
+| 下载源 | 响应头 | 宿主快照 | 界面形态 |
+| --- | --- | --- | --- |
+| 魔塔 ModelScope `www.modelscope.cn/models/.../resolve/master/...` | `resolve` 不返回 `Content-Length` | `total=null`，`bytes` 持续增长（50→53 MB），`speed≈802 KB/s` | **圆环**（`ddp-mx--ring`）——拿不到比例，转圈 + 直接显示实时网速（速度文字常驻，悬停再出已下载量等详情） |
+| hf-mirror `hf-mirror.com/.../resolve/main/...` | 302 后 200，`Content-Length: 988097824` | `total=988097824`，`bytes=2.5 MB`，`speed≈243 KB/s` | **长条**（`ddp-mx--bar`，宽 201px，`value=1`）——能算比例，细进度条 + 速度，悬停出百分比 |
+
+形态由数据决定的规则在这两个真实仓库上得到验证：同一文件、同一下载命令，仅因响应头是否带 `Content-Length`，浮层就正确地从圆环切换成长条。文件字节在两次采样间持续增长，证明后台下载期间跟踪链路全程有效。
 
 ---
 
@@ -252,6 +274,14 @@ Host 与 UI 之间的字段契约见 [CONTRACT.md](CONTRACT.md)（本库包含�
 | 0.5.3 | 2026-11-23 | 文档 | README 顶部增加维护说明：原库地址、26 天未更新、本库接手维护 |
 | 0.5.4 | 2026-11-23 | 文档 | 「支持的版本」完整验证版本 0.2.1-rc.2 → 0.2.2-rc.5（已核实宿主 `runtime.json` 的 `desktopVersion`） |
 | 0.5.5 | 2026-11-23 | 文档 + 代码 | 全量功能审计：补写 aria2c（预分配 / `.aria2` 位图 / `-i` 清单）、Start-Process 解包、全路径程序识别、命令段防误报、搜索工具全名单、卡片标题规则等实测功能；「开发与测试」改写为发布形态说明，删除本库不存在的文件引用；`BUILD_TAG` 同步至 0.5.5 |
+| 文档 | 2026-12-09 | 文档 | 「效果」新增「实测：模型仓库下载」小节，记录魔塔 ModelScope（无 Content-Length→圆环）与 hf-mirror（有 Content-Length→长条）两个真实下载案例；纯文档改动，不升版本号 |
+| 0.5.7 | 2026-12-09 | 代码修复 | `client.js`：圆环形态（`ddp-mx--ring`）此前把速度文字压成 0 宽、只藏在悬停提示里，导致魔塔这类无 Content-Length 的下载看不到实时网速；现让 `.ddp-mx--ring .ddp-mx-rate` 与长条一样展开显示，圆环宽度 62px→111px（多出的是速度文字）。同步更新实测文档描述 |
+
+---
+
+## 授权声明
+
+This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information.
 
 ---
 
